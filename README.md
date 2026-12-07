@@ -130,10 +130,15 @@ That information is available in the [References](#references).
    from 0 to 51 for shuffling an array of 52 playing card symbols.
    
    - [Roll Dice](#roll-dice)<br>
-   Uses the *irandom* function introduced to shuffle cards,
-   but this time with two parameters, 1 and 6. The function
+   Uses the *irandom* function, but this time 
+   with two parameters, 1 and 6. The function
    returns random values between 1 and 6, inclusive,
    for simulating dice.
+   
+   - [Test the Dice](#test-the-dice)<br>
+   Simulates rolling two dice repeatedly for 3,600 times.
+   Gathers statistics for testing the randomness
+   of the *irandom* function.
    
    - [The *irandom* Library](#the-irandomlib-library)<br>
    Discusses the *irandom* function and two others,
@@ -359,6 +364,31 @@ It repeats the procedure twenty times, just for fun.
 
 [Back to Contents](#contents)
 
+### Test the Dice
+
+Example script: *dicecount.sh*
+
+The script demonstrates a kind of test for how well
+the *irandom* function (and, in turn, ```SRANDOM```)
+perform as random number generators.
+
+It carries out 3,600 repetitions of the procedure developed 
+in the previous example for rolling and totaling two dice.
+
+The script prints out the actual and the hypothetically
+expected counts for each possible total of two dice.
+
+You will notice some variation of the actual totals
+away from the mathematically expected results.
+
+The random number generator is doing well as long
+as the actuals sort-of follow the expected pattern
+and do not deviate &ldquo;too far&rdquo;, 
+whatever that might mean to you.
+
+Random outcomes are like that in the real world, too.
+Even when everything goes as it should, things are
+unlikely to turn out exactly as you thought they ought to do.
 
 ### The *irandom.lib* Library
 
