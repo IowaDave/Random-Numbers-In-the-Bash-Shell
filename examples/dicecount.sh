@@ -31,18 +31,45 @@ do
 	if ! (( i % 100 )); then echo -n "."; fi 
 done
 
-# prepare array of labels for the totals
-total=( 2 3 4 5 6 7 8 9 10 11 12 )
+# first partial array of labels for the totals
+total=( 2 3 4 5 6 7 )
 printf '\n%-9s' "Total:"
 printf '%6s' "${total[@]}"
 
-# prepare array of expected values
-expected=( 100 200 300 400 500 600 500 400 300 200 100 )
+# first partial array of expected values
+expected=( 100 200 300 400 500 600 )
 printf '\n%-9s' "Expected:"
 printf '%6s' "${expected[@]}"
 
+# first partial array of actuals
+for i in {2..7}
+do partial+=( ${countof[$i]} )
+done
+
 printf '\n%-9s' "Actual:"
-printf '%6s' "${countof[@]}"
+printf '%6s' "${partial[@]}"
+
+echo; echo
+
+# second partial array of labels for the totals
+unset total
+total=( 8 9 10 11 12 )
+printf '\n%-9s' "Total:"
+printf '%6s' "${total[@]}"
+
+# second partial array of expected values
+unset expected
+expected=( 500 400 300 200 100 )
+printf '\n%-9s' "Expected:"
+printf '%6s' "${expected[@]}"
+
+# second partial array of actuals
+unset partial
+for i in {8..12}
+do partial+=( ${countof[$i]} )
+done
+printf '\n%-9s' "Actual:"
+printf '%6s' "${partial[@]}"
 
 echo; echo
 
