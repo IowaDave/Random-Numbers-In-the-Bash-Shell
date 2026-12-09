@@ -72,10 +72,20 @@ done
 # ends the simulated drawing of Bingo balls
 # Print out only the balls that were drawn, in the order of drawing
 
-echo
+echo # blank line 
+
 echo "The following balls were drawn,"
-echo "in the following order,"
-echo "during this game:"
+
+# uncomment the three lines below for sequential order
+
+# echo "in sequential order:"
+# echo
+# echo ${drawnball[@]}
+
+# uncomment the three lines below for numerical order
+
+echo "in numerical order (B is weird):"
 echo
-echo ${drawnball[@]}
-echo
+echo $( echo $(printf '%s\n' "${drawnball[@]}" | sort) )
+
+echo # blank line
