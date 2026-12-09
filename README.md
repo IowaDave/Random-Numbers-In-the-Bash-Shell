@@ -9,7 +9,9 @@ card shuffling, lottery numbers and Bingo.
 
 * Find a custom-written function designed to return random
 integers in a range between two, arbitrary values
-such as { 0 to 51 }, { 1 to 6 }, or { 61 to 75 }. 
+such as { 0 to 51 }, { 1 to 6 }, or { 61 to 75 }.
+It takes special care to ensure that each value
+in the range has equal probability of occurrence.
 
 ## Quick and Dirty Random Numbers For Readers In A Hurry
 
@@ -71,10 +73,18 @@ Fortunately, as with many Unix/Linux installations these days,
 Mac OS since at least version 11 (Big Sur) has included
 a file named */dev/urandom*. It may serve in place of SRANDOM.
 
+NOTE: a function named *iUrandom*, 
+implementing the use of */dev/urandom*,
+is now included in [the *irandom* library](#the-irandomlib-library) 
+found in the examples directory of this repository.
+
+How *iUrandom* works is depicted next, below.
+
 </blockquote>
 
-3. Write a *pipeline* of simple commands to get 32-bit,
+3. Write your own *pipeline* of simple commands to get
 randomly distributed numbers from */dev/urandom*.
+For example:
 
 <blockquote>
 
@@ -141,8 +151,8 @@ That information is available in the [References](#references).
    of the *irandom* function.
    
    - [The *irandom* Library](#the-irandomlib-library)<br>
-   Discusses the *irandom* function and two others,
-   which are defined in the file *irandom.lib*.
+   Discusses the *irandom* and *iUrandom* functions 
+   plus two others, which are defined in the file *irandom.lib*.
    Example scripts here import the functions when they
    include the file, by means of the *source* command.
    Readers may choose to copy the library and include it in
@@ -396,8 +406,17 @@ Importing the file named *irandom.lib* adds the following
 functions to a program.
 
 * *irandom*
+* *iUrandom*
 * *exists_in* and
 * *echo_as_binary*
+
+The *iUrandom* function is identical to *irandom*
+with one difference. It will work on systems
+that have the */dev/urandom* file,
+regardless of whether that system supports ```SRANDOM```.
+In other words, just about any modern Unix/Linux.
+
+Think of it this way: the *U* stands for *Universal*.
 
 Comments in the code for each function explain how they work.
 

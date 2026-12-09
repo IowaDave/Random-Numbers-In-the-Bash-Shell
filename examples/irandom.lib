@@ -1,3 +1,69 @@
+function USrandom
+# "Universal SRANDOM"
+# used with command substitution,
+# returns a 32-bit, unsigned integer
+# on systems having /dev/urandom,
+# even if SRANDOM variable is not set
+#
+# usage: $(USrandom)
+#
+{
+    if (( ${#SRANDOM} ))  # true if SRANDOM non-zero length
+    then
+        echo $SRANDOM
+    else
+        echo $(\
+	    dd if=/dev/urandom bs=4 count=1 status=none | \
+	    od -t u4 -A n | tr -d ' ')
+    fi
+}
+
+function SUrandom # just in case misspelled
+{
+    echo $(USrandom)
+}
+
+function iUrandom
+# like irandom, explanatory comments below,
+# but uses USrandom in place of SRANDOM
+{
+    case $# in # number of parameters should either be 1 or be 2
+	0)
+	    echo $(USrandom) # export 32-bit unsigned integer
+	    exit 1           # stop and indicate 0 parameters
+	    ;;
+	1)
+	    from=0
+	    to=$1
+	    ;;
+	*)                # two or more, use only the first two
+	    from=$1
+	    to=$2
+	    if (( $1 == $2 ))
+	    then
+		echo $1   # export their value
+		exit 2    # stop and indicate parameters equal
+	    elif (( $1 > $2 ))
+	    then
+		from=$2   # ensure that 'from' < 'to'
+		to=$1
+	    fi
+	    ;;
+    esac
+	extent=$(( to - from + 1 ))
+
+	# greatest 32-bit integer where mod extent = (extent - 1)
+	maxsource=$(( ( (4294967295 / extent) * extent) - 1  ))
+
+	# access USrandom, rejecting values > maxsource
+	while (( (randsource = $(USrandom)) > maxsource ))
+	do
+		: # reject candidate, repeat while statement 
+	done
+	echo $(( (randsource % extent) + from ))
+}
+
+
 function irandom
 # used with command substitution,
 # gives a random IID (independent, identically distributed)
