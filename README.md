@@ -410,11 +410,21 @@ functions to a program.
 * *exists_in* and
 * *echo_as_binary*
 
+*irandom* generates randomly-distributed, 32-bit,
+unsigned integers within a range that 
+user-written code can determine. It draws upon
+the ```SRANDOM``` variable built into versions
+5 and later of *Bash*. Some Mac OS installations
+might not work with this function, if they
+do not support the ```SRANDOM``` built-in variable.
+
 The *iUrandom* function is identical to *irandom*
-with one difference. It will work on systems
+with one difference. It will work on Mac OS and
+other Unix/Linux systems
 that have the */dev/urandom* file,
 regardless of whether that system supports ```SRANDOM```.
 In other words, just about any modern Unix/Linux.
+It has been tested on Mac OS version 12 (Monterey).
 
 Think of it this way: the *U* stands for *Universal*.
 
